@@ -144,27 +144,60 @@ const jobs = [
 //   console.log("non trovato")
 // }
 
-let titolo = 'acc'
-let zona = 'wash'
-
-let titoloMinuscolo = titolo.toLowerCase()
-let zonaMinuscolo = zona.toLowerCase()
-
-for (let i = 0; i < jobs.length; i++) {
-
-  let offerta = jobs[i];
+// let titolo = 'acc'
+// let zona = 'wash'
 
 
-  let titleMinuscolo = offerta.title.toLowerCase()
-  let locationMinuscolo = offerta.location.toLowerCase()
-  // let termine = 'n'
-  // let termineMinuscolo = termine.toLowerCase()
 
 
-  if (titleMinuscolo.includes(titoloMinuscolo) && locationMinuscolo.includes(zonaMinuscolo)) {
-    console.log('trovato')
+
+function searchJobLocation() {
+
+  let titolo = document.querySelector('.tastolavoro').value;
+
+  let zona = document.getElementsByClassName('tastolocation')[0].value;
+
+  let titoloMinuscolo = titolo.toLowerCase();
+  let zonaMinuscolo = zona.toLowerCase();
+
+  let risultati = []
+
+
+
+  for (let i = 0; i < jobs.length; i++) {
+
+
+
+    let offerta = jobs[i];
+
+
+    let titleMinuscolo = offerta.title.toLowerCase()
+    let locationMinuscolo = offerta.location.toLowerCase()
+    // let termine = 'n'
+    // let termineMinuscolo = termine.toLowerCase()
+
+
+    if (titleMinuscolo.includes(titoloMinuscolo) && locationMinuscolo.includes(zonaMinuscolo)) {
+      risultati.push(offerta)
+      // console.log('trovato')
+    }
+    // else {
+    //   console.log("non trovato")
+    // }
   }
-  else {
-    console.log("non trovato")
+  console.log(risultati)
+
+
+  let lista = document.getElementById('lista')
+
+
+  for (let i = 0; i < risultati.length; i++) {
+    let newLi = document.createElement('li')
+    newLi.innerHTML = risultati[i].title + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' + risultati[i].location
+    // const newContent = document.createTextNode("risultati");
+    // newLi.appendChild(newContent)
+    // const currentLi = document.getElementById("lista");
+    // document.body.insertBefore(newLi, currentLi);
+    lista.appendChild(newLi)
   }
 }
